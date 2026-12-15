@@ -33,6 +33,8 @@ env:
   # kind=biology, the "Announced — unverified" note): the same way. Off: the owner's go sets "1" (with the BIO_DESK_DB
   # binding in cloudflare.config.ts, docs/biology-desk-launch.md); "0" turns it off again.
   NEXT_PUBLIC_BIOLOGY: "1"
+  # Chemistry preview. Set the repository variable to 1 to publish on the next build.
+  NEXT_PUBLIC_CHEMISTRY: ${{ vars.NEXT_PUBLIC_CHEMISTRY == '1' && '1' || '0' }}
   # "Submit a problem" (/submit, /proposed, the home band; /propose redirects to /submit): the owner's go, 11 Dec 2026.
   # Needs the PROPOSALS_DB binding (cloudflare.config.ts); "0" hides it all again (docs/problem-proposals.md).
   NEXT_PUBLIC_SUBMIT: "1"

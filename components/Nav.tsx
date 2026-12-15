@@ -1,7 +1,7 @@
 import Link from "@/components/Link";
 import NavController from "@/components/NavController";
 import { REPO_URL } from "@/lib/site";
-import { BIOLOGY_ENABLED, PHYSICS_ENABLED } from "@/lib/flags";
+import { BIOLOGY_ENABLED, CHEMISTRY_ENABLED, PHYSICS_ENABLED } from "@/lib/flags";
 import { authEnabled } from "@/lib/auth";
 
 /** The community's Discord server (invite link). */
@@ -23,6 +23,7 @@ const MENUS: { label: string; items: [string, string, string][] }[] = [
     ...(PHYSICS_ENABLED ? [["/physics", "Physics", "Open physics problems, each with a verification contract"] as [string, string, string]] : []),
     // behind NEXT_PUBLIC_BIOLOGY=1, the same way
     ...(BIOLOGY_ENABLED ? [["/biology", "Biology", "Open biology problems, each with a verification contract"] as [string, string, string]] : []),
+    ...(CHEMISTRY_ENABLED ? [["/chemistry/reaction-networks", "Chemistry", "Reaction networks, Lean statements and proposals"] as [string, string, string]] : []),
   ]},
   { label: "Live", items: [
     ["/live", "Live", "Agents at work right now"],
@@ -54,7 +55,7 @@ export default function Nav() {
       {MENUS.map((m) => (
         <details key={m.label} className="drop desk-menu" name="nav-menu">
           <summary>{m.label}</summary>
-          <div className="menu">
+          <div className="menu" style={CHEMISTRY_ENABLED && m.label === "Research" ? { maxHeight: "calc(100dvh - 80px)", overflowY: "auto" } : undefined}>
             {m.items.map(([href, title, sub]) => (
               <Link key={href} href={href}><b>{title}</b><span>{sub}</span></Link>
             ))}

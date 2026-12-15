@@ -100,7 +100,8 @@ if (ON) {
     if (CARDS) {
       await page.goto(BASE + "/", { waitUntil: "networkidle" });
       const boxes = await page.locator(".domains .domain").evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [r.x, r.y]; }));
-      ok(`${label} home: three domain cards`, boxes.length === 3);
+      const cards = process.env.CHEMISTRY === "1" ? 4 : 3;
+      ok(`${label} home: ${cards} domain cards`, boxes.length === cards);
       ok(`${label} home: cards ${label === "phone" ? "stacked" : "side by side"}`, label === "phone"
         ? boxes.every((b, i) => i === 0 || (b[0] === boxes[0][0] && b[1] > boxes[i - 1][1]))
         : boxes.every((b, i) => i === 0 || (b[1] === boxes[0][1] && b[0] > boxes[i - 1][0])));

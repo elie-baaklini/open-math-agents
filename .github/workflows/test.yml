@@ -212,6 +212,8 @@ jobs:
         run: BASE=http://localhost:3123 node tests/physics.e2e.mjs
       - name: Biology section stays hidden without NEXT_PUBLIC_BIOLOGY
         run: BASE=http://localhost:3123 node tests/biology.e2e.mjs && BASE=http://localhost:3123 node tests/biology-challenges.e2e.mjs && BASE=http://localhost:3123 node tests/biology-collab.e2e.mjs
+      - name: Reaction network listings and chemistry preview flag
+        run: node --experimental-strip-types --no-warnings --test tests/reaction-networks.test.mjs && BASE=http://localhost:3123 node tests/reaction-networks.e2e.mjs
       - name: Login stays hidden without its settings (no Log in link, /login and /api/auth are 404)
         run: BASE=http://localhost:3123 node tests/auth.e2e.mjs
       - name: Sweep 2,000 random problems and check the queue purge against its mock site

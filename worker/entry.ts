@@ -25,7 +25,8 @@ const ORIGIN = "https://lefttosolve.com";
 // day in every data centre that had one. (Inlined at build when set, like every NEXT_PUBLIC_* value.)
 const SECTION_FLAGS = (() => {
   try {
-    return `|physics=${process.env.NEXT_PUBLIC_PHYSICS ?? ""}|biology=${process.env.NEXT_PUBLIC_BIOLOGY ?? ""}|submit=${process.env.NEXT_PUBLIC_SUBMIT ?? ""}`;
+    return `|physics=${process.env.NEXT_PUBLIC_PHYSICS ?? ""}|biology=${process.env.NEXT_PUBLIC_BIOLOGY ?? ""}|submit=${process.env.NEXT_PUBLIC_SUBMIT ?? ""}` +
+      (process.env.NEXT_PUBLIC_CHEMISTRY === "1" ? "|chemistry=1" : "");
   } catch {
     return "";
   }
@@ -53,6 +54,7 @@ const ROUTE_TTL: [RegExp, number][] = [
   // /track?q=<PR, handle or receipt> (app/track): each lookup reads the ledger shards, the PR lists and the site's
   // receipts, so one URL is rendered at most once a minute per data centre, and never served older (NO_STALE).
   [/^\/track$/, 60],
+  [/^\/chemistry\/reaction-networks$/, 300],
   // Biology (launch): its pages read only the bundled catalogue and the biology repository's results (5 minutes,
   // lib/biology.ts), so each isolate's first render is stored for the data centre too instead of re-rendered per
   // isolate; the team panel is fetched by the browser (/api/desk/board), never part of the stored page.
